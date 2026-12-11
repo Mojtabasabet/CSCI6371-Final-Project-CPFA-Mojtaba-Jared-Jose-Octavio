@@ -1,0 +1,30 @@
+CPFA HOMEWORK - FINAL RESULTS (Nov 30, 2026)
+
+Settings: ARGoS 3, 24 robots, 256 resources, 10 x 10 m arena, nest radius 0.15 m, 12 minutes.
+GA: Run 1 of Random and of Powerlaw used population 30 and up to 150 generations; all other runs used
+population 20 and up to 50 generations. All runs used 5 evaluations per individual, 1 elite, mutation 0.05.
+Each run stops early if the population converges.
+
+Best fitness in the last generation of each training run (10 runs per distribution):
+Random:    120.4 (Run 1), 111.6, 118.6, 116.8, 111.2, 97.6, 117.0, 118.2, 119.4, 117.6
+Powerlaw:  142.8 (Mojtaba), 143.0 and 110.8 (Octavio), 109.2, 104.6, 116.8, 121.4, 122.4, 116.6, 116.0 (Jared)
+Clustered: 145.0, 124.0, 144.0, 145.6, 83.8, 134.8, 101.2, 150.6, 128.2, 102.2
+
+Final 50-run test of the best parameter set (resources collected in 12 minutes):
+Distribution | Best run (training) | Test mean | Median | SD    | Min | Max
+Random       | 120.4 (Run 1)       | 110.92    | 112.5  | 13.51 | 76  | 138
+Powerlaw     | 143.0 (Octavio 1)   | 115.14    | 116.5  | 19.25 | 80  | 150
+Clustered    | 150.6 (Run 8)       | 145.06    | 145.5  | 13.40 | 111 | 175
+
+Resources per minute (mean of 50 test runs, minutes 1 to 12):
+Random:    4.6, 9.3, 10.6, 10.4, 9.6, 9.9, 9.4, 9.8, 9.8, 9.3, 9.1, 9.1
+Powerlaw:  9.1, 10.8, 9.1, 8.4, 9.0, 8.7, 9.9, 9.4, 10.2, 9.7, 10.1, 10.6
+Clustered: 5.9, 9.0, 12.2, 12.1, 12.6, 12.8, 13.1, 13.8, 13.5, 13.2, 13.7, 13.2
+
+Main points:
+- Clustered > Powerlaw > Random, matching Hecker and Moses (2015): clustered resources reward site fidelity and pheromones.
+- Clustered collection rises after minute 2 and stays highest, as robots return to and recruit to rich piles.
+- Powerlaw starts fastest (robots begin searching almost immediately) but is the most variable (SD 19.25).
+- Training results vary a lot between runs (for example 83.8 to 150.6 for Clustered), so taking the best of 10 matters.
+- Test means are lower than training values because choosing the highest of many noisy 5-run averages favors a lucky individual.
+- Fitness levels off by about generation 20 to 30 (Task 1), which justified the reduced settings for the later runs.
